@@ -18,7 +18,7 @@ ADPathFinder is an attack mapping tool for pentesters and red teamers. It analys
 
 | Area | Examples |
 | --- | --- |
-| Core AD | Escalation paths, delegation, admin rights, BadSuccessor, exposed high-value sessions |
+| Core AD | Escalation paths, delegation, admin rights, exposed high-value sessions |
 | Passwords | Weak passwords, blank passwords, reuse, username similarity, LM hash use, Kerberoast and AS-REP exposure paired with weak passwords |
 | ADCS | ESC-style certificate template and CA risks |
 | MSSQL (MSSQLHound OpenGraph data) | Logins, linked servers, impersonation, relay, and privilege escalation paths |

@@ -6,14 +6,12 @@ class DataAccessLayer:
         self.cache = shared_cache if shared_cache is not None else {}
 
     def _build_fetch_method_name(self, entity_type):
-        if entity_type in DataAccessConfig.SPECIAL_METHODS:
-            return DataAccessConfig.SPECIAL_METHODS[entity_type]
         return DataAccessConfig.METHOD_TEMPLATE.format(entity_type)
 
     def get_entity_data(self, entity_type):
         if entity_type not in self.cache:
             valid_types = {DataTypes.COMPUTERS, DataTypes.USERS,
-                          DataTypes.ENTERPRISE_CAS, DataTypes.BAD_SUCCESSOR_OU_PRIVILEGES}
+                          DataTypes.ENTERPRISE_CAS}
             if entity_type not in valid_types:
                 raise ValueError(f"Unknown entity type: {entity_type}")
 
@@ -34,9 +32,6 @@ class DataAccessLayer:
     def get_enterprise_cas(self):
         return self.get_entity_data(DataTypes.ENTERPRISE_CAS)
 
-    def get_bad_successor_ou_privileges(self):
-        return self.get_entity_data(DataTypes.BAD_SUCCESSOR_OU_PRIVILEGES)
-
     def get_escalation_paths(self):
         return self.cache.get(DataTypes.ESCALATION_PATHS, {})
 
@@ -47,4 +42,3 @@ class DataAccessLayer:
             if sid:
                 return escalation_data.get(sid, False)
         return escalation_data.get(entity_identifier, False)
-

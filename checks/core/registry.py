@@ -20,7 +20,7 @@ class CheckRegistry:
                 raise ValueError(f"Check {check_class.__name__} missing required attribute: {attr}")
 
         valid_data_types = {DataTypes.COMPUTERS, DataTypes.USERS,
-                           DataTypes.ENTERPRISE_CAS, DataTypes.BAD_SUCCESSOR_OU_PRIVILEGES,
+                           DataTypes.ENTERPRISE_CAS,
                            DataTypes.ESCALATION_PATHS, DataTypes.FULL_ESCALATION_PATHS,
                            DataTypes.WEAK_PASSWORD, DataTypes.ADMIN_PRIVILEGES}
 
@@ -31,4 +31,3 @@ class CheckRegistry:
     @classmethod
     def get_all_checks(cls) -> list[type]:
         return cls.checks
-

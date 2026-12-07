@@ -874,39 +874,6 @@ class Neo4jData(EscalationPathsMixin, GroupAnalysisMixin, DomainFilterMixin):
         self.all_enterprise_cas_cache = result
         return self.all_enterprise_cas_cache
 
-    def get_bad_successor_ou_privileges(self, force_refresh=False):
-        if not force_refresh and hasattr(self, 'bad_successor_cache') and self.bad_successor_cache is not None:
-            return self.bad_successor_cache
-
-        dc_domain = self._domain_condition("dc")
-        target_domain = self._domain_condition("target")
-
-        badsuccessor_query = f"""
-        MATCH (dc:Computer)-[:MemberOf*1..]->(g:Group)
-        WHERE dc.operatingsystem =~ '(?i).*WINDOWS SERVER 2025.*'
-          AND g.name =~ '(?i).*DOMAIN CONTROLLERS.*'
-          AND dc.enabled = true{dc_domain}
-        WITH count(DISTINCT dc) > 0 AS has2025DC
-        WHERE has2025DC = true
-        
-        MATCH (target)<-[r:WriteDacl|Owns|GenericAll|WriteOwner]-(n)
-        WHERE (target:OU OR target:Container){target_domain}
-          AND (n:User OR n:Computer OR n:Group)
-          AND NOT ((n:Tag_Tier_Zero) OR COALESCE(n.system_tags, '') CONTAINS 'admin_tier_0')
-          AND COALESCE(n.enabled, true) = true
-        RETURN CASE WHEN target:OU THEN 'OU' ELSE 'Container' END AS target_type,
-               coalesce(target.name, target.objectid, 'Unknown') AS target_name,
-               coalesce(n.name, n.objectid, 'Unknown') AS entity_name,
-               target.objectid AS target_id,
-               n.objectid AS entity_id,
-               type(r) AS relationship_type
-        """
-        
-        result = self.conn.query(badsuccessor_query, name="get_bad_successor_ou_privileges")
-
-        self.bad_successor_cache = result if result is not None else []
-        return self.bad_successor_cache
-
     def get_all_relationships(self, exclude_mssql=False):
         cache_attr = '_ad_only_relationships_pattern' if exclude_mssql else '_all_relationships_pattern'
 

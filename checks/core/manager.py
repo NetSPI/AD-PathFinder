@@ -111,8 +111,7 @@ class VulnerabilityFrameworkManager:
         loader_methods = {
             DataTypes.COMPUTERS: 'get_all_computers_with_attributes',
             DataTypes.USERS: 'get_all_users_with_attributes', 
-            DataTypes.ENTERPRISE_CAS: 'get_all_enterprise_cas_with_attributes',
-            DataTypes.BAD_SUCCESSOR_OU_PRIVILEGES: 'get_bad_successor_ou_privileges'
+            DataTypes.ENTERPRISE_CAS: 'get_all_enterprise_cas_with_attributes'
         }
         
         method_name = loader_methods.get(data_type)

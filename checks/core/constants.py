@@ -11,7 +11,6 @@ class DataTypes(StrEnum):
     COMPUTERS = 'computers'
     USERS = 'users'
     ENTERPRISE_CAS = 'enterprise_cas'
-    BAD_SUCCESSOR_OU_PRIVILEGES = 'bad_successor_ou_privileges'
     ESCALATION_PATHS = 'escalation_paths'
     FULL_ESCALATION_PATHS = 'full_escalation_paths'
     WEAK_PASSWORD = 'weak_password'
@@ -40,9 +39,6 @@ class DisplaySymbols:
 
 class DataAccessConfig:
     METHOD_TEMPLATE = 'get_all_{}_with_attributes'
-    SPECIAL_METHODS = {
-        DataTypes.BAD_SUCCESSOR_OU_PRIVILEGES: 'get_bad_successor_ou_privileges'
-    }
 
 
 def is_sid(identifier):

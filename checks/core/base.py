@@ -62,9 +62,6 @@ class VulnerabilityCheck:
     def get_enterprise_cas(self) -> list[dict[str, Any]]:
         return self.data_access.get_enterprise_cas()
 
-    def get_bad_successor_ou_privileges(self) -> list[dict[str, Any]]:
-        return self.data_access.get_bad_successor_ou_privileges()
-    
     def _filter_entities_by_type(self, entities):
         entity_type = getattr(self, 'ENTITY_TYPE', EntityTypes.COMPUTER)
         skip_computers = entity_type == EntityTypes.USER

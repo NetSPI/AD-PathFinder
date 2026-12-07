@@ -41,24 +41,20 @@ class GroupAnalysisMixin:
 
         query = """
         MATCH (m:Group)
-        WHERE (m.name STARTS WITH "DOMAIN USERS"
-        OR m.name STARTS WITH "DOMAIN COMPUTERS"
-        OR m.name STARTS WITH "AUTHENTICATED USERS"
-        OR m.name STARTS WITH "EVERYONE"
-        OR m.name STARTS WITH "USERS"
-        OR m.objectid ENDS WITH "-513"   // Domain Users fallback
-        OR m.objectid ENDS WITH "-515"   // Domain Computers fallback
-        OR m.objectid ENDS WITH "S-1-5-11"       // Authenticated Users fallback
-        OR m.objectid ENDS WITH "S-1-1-0"        // Everyone fallback
-        OR m.objectid ENDS WITH "S-1-5-32-545")  // Users fallback
+        // Matched on SID only: a custom group named like a default one (USERS-HR) is not a default group.
+        WHERE (m.objectid ENDS WITH "-513"       // Domain Users
+        OR m.objectid ENDS WITH "-515"           // Domain Computers
+        OR m.objectid ENDS WITH "S-1-5-11"       // Authenticated Users
+        OR m.objectid ENDS WITH "S-1-1-0"        // Everyone
+        OR m.objectid ENDS WITH "S-1-5-32-545")  // Users
         """ + domain_filter_clause + """
         WITH m,
             CASE
-                WHEN m.name STARTS WITH "DOMAIN USERS" OR m.objectid ENDS WITH "-513" THEN "Domain Users"
-                WHEN m.name STARTS WITH "DOMAIN COMPUTERS" OR m.objectid ENDS WITH "-515" THEN "Domain Computers"
-                WHEN m.name STARTS WITH "AUTHENTICATED USERS" OR m.objectid ENDS WITH "S-1-5-11" THEN "Authenticated Users"
-                WHEN m.name STARTS WITH "EVERYONE" OR m.objectid ENDS WITH "S-1-1-0" THEN "Everyone"
-                WHEN m.name STARTS WITH "USERS" OR m.objectid ENDS WITH "S-1-5-32-545" THEN "Users"
+                WHEN m.objectid ENDS WITH "-513" THEN "Domain Users"
+                WHEN m.objectid ENDS WITH "-515" THEN "Domain Computers"
+                WHEN m.objectid ENDS WITH "S-1-5-11" THEN "Authenticated Users"
+                WHEN m.objectid ENDS WITH "S-1-1-0" THEN "Everyone"
+                WHEN m.objectid ENDS WITH "S-1-5-32-545" THEN "Users"
                 ELSE "Other Groups"
             END AS groupFriendlyName
 
